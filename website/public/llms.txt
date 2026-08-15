@@ -1,0 +1,22 @@
+# Department of Fisheries, Government of Andhra Pradesh
+
+This site provides information regarding fisheries development, aquaculture policies, welfare schemes, government orders (G.O.s), and notifications for fishermen and researchers in Andhra Pradesh.
+
+## Main Routes
+- [Home](https://fisheries.ap.gov.in/)
+- [About Us](https://fisheries.ap.gov.in/about-us) - Department vision, mission, and background.
+- [Organization Structure](https://fisheries.ap.gov.in/organization-structure) - Department directory and district offices.
+- [Schemes & Subsidies](https://fisheries.ap.gov.in/schemes) - Subsidies and schemes for fish farmers.
+- [Acts & G.O.s](https://fisheries.ap.gov.in/acts-and-gos) - Official government orders and legislative acts.
+- [Notifications](https://fisheries.ap.gov.in/notifications) - Tenders, recruitments, and circulars.
+- [Events & Gallery](https://fisheries.ap.gov.in/events-and-gallery) - Recent programs and gallery.
+- [Publications](https://fisheries.ap.gov.in/publications) - Annual reports and statistics.
+- [Right to Information](https://fisheries.ap.gov.in/rti) - RTI details and officers.
+- [Contact Us](https://fisheries.ap.gov.in/contact-us) - Head office and district contact info.
+- [Grievance Redressal](https://fisheries.ap.gov.in/grievance) - Form for submitting grievances.
+
+## Current Welfare & Subsidy Schemes
+
+## Recent Government Orders & Acts
+
+## Active Notifications & Announcements

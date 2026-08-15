@@ -1,0 +1,19 @@
+# Allow reputable crawlers to access the website
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Slurp
+User-agent: DuckDuckBot
+Allow: /
+
+# Disallow indexing of the CMS admin panel
+User-agent: *
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_next/
+
+# Reference to the automatically generated sitemap.xml
+Sitemap: https://fisheries.ap.gov.in/sitemap.xml

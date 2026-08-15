@@ -1,0 +1,419 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "email": "admin@fisheries.ap.gov.in",
+      "password_hash": "$2a$10$d3AhtbVVpqTGI8WOv/H/uu7AG07XjH2CtCUbIAFKpUakJIJh6mg0O",
+      "display_name": "Site Administrator",
+      "role": "admin",
+      "created_at": "2026-08-15 06:27:49",
+      "updated_at": "2026-08-15 06:27:49"
+    },
+    {
+      "id": 2,
+      "username": "approver",
+      "email": "approver@fisheries.ap.gov.in",
+      "password_hash": "$2a$10$mfrXMBOvvpKhPcct6xmrD.XP1ZHZIDvFNtywhSo8.6ROFOY8nRebS",
+      "display_name": "Content Approver",
+      "role": "approver",
+      "created_at": "2026-08-15 06:27:49",
+      "updated_at": "2026-08-15 06:27:49"
+    },
+    {
+      "id": 3,
+      "username": "editor",
+      "email": "editor@fisheries.ap.gov.in",
+      "password_hash": "$2a$10$PqfVsdUvBGDWJMSSzSszGOkyfNM/NbDBW6ns0wEEuJekEzxw0ZaQu",
+      "display_name": "Content Editor",
+      "role": "editor",
+      "created_at": "2026-08-15 06:27:49",
+      "updated_at": "2026-08-15 06:27:49"
+    }
+  ],
+  "pages": [
+    {
+      "id": 1,
+      "slug": "about-us",
+      "title_en": "About the Department of Fisheries",
+      "title_te": "మత్స్యశాఖ గురించి",
+      "body_en": "<h2>About Us</h2><p>The Department of Fisheries, Government of Andhra Pradesh, is responsible for the development and management of fisheries resources in the state. Andhra Pradesh has a coastline of 974 km and has vast inland water resources including rivers, reservoirs, tanks and ponds.</p><h3>Our Mission</h3><p>To promote sustainable development of fisheries sector for enhancing fish production, productivity and ensuring livelihood security to the fishing community.</p><h3>Andhra Pradesh Fisheries at a Glance</h3><p>Andhra Pradesh is the leading state in fish and shrimp production in India. The state contributes significantly to the country's total fish production through both marine and inland fisheries.</p>",
+      "body_te": "<h2>మా గురించి</h2><p>ఆంధ్రప్రదేశ్ ప్రభుత్వ మత్స్యశాఖ, రాష్ట్రంలోని మత్స్య వనరుల అభివృద్ధి మరియు నిర్వహణకు బాధ్యత వహిస్తుంది. ఆంధ్రప్రదేశ్‌కు 974 కి.మీ. తీరప్రాంతం ఉంది మరియు నదులు, జలాశయాలు, చెరువులు మరియు కుంటలతో సహా విస్తారమైన అంతర్గత జల వనరులు ఉన్నాయి.</p>",
+      "seo_title": "About - Department of Fisheries, Government of Andhra Pradesh",
+      "seo_description": "Learn about the Department of Fisheries, Government of Andhra Pradesh, responsible for fisheries development with 974 km coastline.",
+      "status": "published",
+      "created_by": 1,
+      "published_at": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 2,
+      "slug": "vision-mission",
+      "title_en": "Vision & Mission",
+      "title_te": "విజన్ & మిషన్",
+      "body_en": "<h2>Our Vision</h2><p>To make Andhra Pradesh a global leader in sustainable fish production while ensuring the socio-economic well-being of the fishing community.</p><h2>Our Mission</h2><ul><li>Enhance fish production through scientific management of aquatic resources</li><li>Promote aquaculture development in inland areas</li><li>Strengthen marine fisheries through deep-sea fishing initiatives</li><li>Improve post-harvest infrastructure and value chain</li><li>Ensure welfare and livelihood security of fisherfolk</li></ul>",
+      "body_te": "<h2>మా దార్శనికత</h2><p>మత్స్యకార సమాజం యొక్క సామాజిక-ఆర్థిక శ్రేయస్సును నిర్ధారిస్తూ, సుస్థిర చేపల ఉత్పత్తిలో ఆంధ్రప్రదేశ్‌ను ప్రపంచ నాయకుడిగా చేయడం.</p>",
+      "seo_title": "Vision & Mission - Department of Fisheries, AP",
+      "seo_description": "Vision and mission of the Department of Fisheries, Government of Andhra Pradesh - leading sustainable fish production.",
+      "status": "published",
+      "created_by": 1,
+      "published_at": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 3,
+      "slug": "rti",
+      "title_en": "Right to Information (RTI)",
+      "title_te": "సమాచార హక్కు (RTI)",
+      "body_en": "<h2>Right to Information</h2><p>Under the Right to Information Act, 2005, citizens can request information from the Department of Fisheries. The following officers have been designated for RTI purposes:</p><h3>Public Information Officer</h3><p>The Commissioner of Fisheries is the designated Public Information Officer for the department.</p><h3>How to File an RTI Request</h3><p>RTI applications can be submitted in writing or electronically through the RTI Online portal.</p>",
+      "body_te": "<h2>సమాచార హక్కు</h2><p>సమాచార హక్కు చట్టం, 2005 ప్రకారం, పౌరులు మత్స్యశాఖ నుండి సమాచారాన్ని అభ్యర్థించవచ్చు.</p>",
+      "seo_title": "RTI - Department of Fisheries, AP",
+      "seo_description": "Right to Information details for the Department of Fisheries, Government of Andhra Pradesh.",
+      "status": "published",
+      "created_by": 1,
+      "published_at": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    }
+  ],
+  "schemes": [
+    {
+      "id": 1,
+      "slug": "pmmsy",
+      "title_en": "Pradhan Mantri Matsya Sampada Yojana (PMMSY)",
+      "title_te": "ప్రధాన మంత్రి మత్స్య సంపద యోజన (PMMSY)",
+      "summary_en": "A flagship scheme for focused and sustainable development of fisheries sector in the country with an estimated investment of Rs. 20,050 crores for a period of 5 years from FY 2020-21 to FY 2024-25.",
+      "summary_te": "దేశంలో మత్స్య రంగం యొక్క దృష్టి మరియు సుస్థిర అభివృద్ధి కోసం ఒక ప్రధాన పథకం.",
+      "eligibility_en": "All fish farmers, fish workers, fish vendors, fisheries cooperatives, SHGs, fisheries federations, entrepreneurs, private firms, and other eligible entities.",
+      "benefits_en": "Financial assistance for fish production, productivity, quality, infrastructure, post-harvest management, and fisheries management.",
+      "category": "central",
+      "status": "published",
+      "created_by": 1,
+      "published_at": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 2,
+      "slug": "fishermen-housing",
+      "title_en": "Fishermen Housing Scheme",
+      "title_te": "మత్స్యకారుల గృహ పథకం",
+      "summary_en": "Housing assistance for fishermen families living in kutcha houses or homeless fishermen in coastal areas of Andhra Pradesh.",
+      "summary_te": "ఆంధ్రప్రదేశ్ తీర ప్రాంతాలలో కచ్చా ఇళ్లలో నివసించే లేదా నిరాశ్రయులైన మత్స్యకారుల కుటుంబాలకు గృహ సహాయం.",
+      "eligibility_en": "Fishermen families in coastal areas with BPL status or living in kutcha houses.",
+      "benefits_en": "Financial assistance up to Rs. 3.00 lakhs per house for construction of permanent houses.",
+      "category": "state",
+      "status": "published",
+      "created_by": 1,
+      "published_at": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 3,
+      "slug": "diesel-subsidy",
+      "title_en": "Diesel Subsidy for Mechanized Fishing Boats",
+      "title_te": "యాంత్రిక ఫిషింగ్ బోట్లకు డీజిల్ సబ్సిడీ",
+      "summary_en": "Subsidy on diesel for mechanized fishing boats to reduce the cost of fishing operations and support marine fishermen.",
+      "summary_te": "ఫిషింగ్ కార్యకలాపాల వ్యయాన్ని తగ్గించడానికి మరియు సముద్ర మత్స్యకారులకు మద్దతు ఇవ్వడానికి యాంత్రిక ఫిషింగ్ బోట్లకు డీజిల్‌పై సబ్సిడీ.",
+      "eligibility_en": "Owners of mechanized fishing boats registered in Andhra Pradesh.",
+      "benefits_en": "Subsidy on High Speed Diesel (HSD) used for fishing operations.",
+      "category": "subsidy",
+      "status": "published",
+      "created_by": 1,
+      "published_at": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    }
+  ],
+  "acts_gos": [],
+  "notifications": [
+    {
+      "id": 1,
+      "slug": "fishing-ban-2026",
+      "title_en": "Annual Fishing Ban Period 2026 - East Coast",
+      "title_te": "వార్షిక ఫిషింగ్ నిషేధ కాలం 2026 - తూర్పు తీరం",
+      "type": "circular",
+      "body_en": "The annual fishing ban for the East Coast will be in effect from 15th April to 14th June 2026. All mechanized fishing vessels are prohibited from operating during this period.",
+      "publish_date": "2026-03-15",
+      "status": "published",
+      "created_by": 1,
+      "published_at": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 2,
+      "slug": "recruitment-2026",
+      "title_en": "Recruitment of Fishery Development Officers - 2026",
+      "title_te": "మత్స్య అభివృద్ధి అధికారుల నియామకం - 2026",
+      "type": "recruitment",
+      "body_en": "Applications are invited for the recruitment of Fishery Development Officers in the Department of Fisheries, Government of Andhra Pradesh.",
+      "publish_date": "2026-07-01",
+      "status": "published",
+      "created_by": 1,
+      "published_at": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "slug": "world-fisheries-day-2026",
+      "title_en": "World Fisheries Day Celebrations 2026",
+      "title_te": "ప్రపంచ మత్స్య దినోత్సవం 2026",
+      "date": "2026-11-21",
+      "location_en": "Visakhapatnam, Andhra Pradesh",
+      "description_en": "The Department of Fisheries will celebrate World Fisheries Day on November 21, 2026 with various programs and events highlighting the importance of fisheries sector.",
+      "status": null,
+      "created_by": null,
+      "published_at": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    }
+  ],
+  "event_images": [],
+  "publications": [],
+  "org_structure": [
+    {
+      "id": 1,
+      "name": "Commissioner of Fisheries",
+      "designation": "Commissioner",
+      "office": "Head Office, Vijayawada",
+      "contact": "0866-2578382",
+      "email": "commr-fisheries@ap.gov.in",
+      "sort_order": 1,
+      "status": null,
+      "created_by": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 2,
+      "name": "Joint Director of Fisheries",
+      "designation": "Joint Director",
+      "office": "Head Office, Vijayawada",
+      "contact": "0866-2578383",
+      "email": "jd-fisheries@ap.gov.in",
+      "sort_order": 2,
+      "status": null,
+      "created_by": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 3,
+      "name": "Deputy Director of Fisheries (Marine)",
+      "designation": "Deputy Director",
+      "office": "Head Office, Vijayawada",
+      "contact": "0866-2578384",
+      "email": "dd-marine@ap.gov.in",
+      "sort_order": 3,
+      "status": null,
+      "created_by": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 4,
+      "name": "Deputy Director of Fisheries (Inland)",
+      "designation": "Deputy Director",
+      "office": "Head Office, Vijayawada",
+      "contact": "0866-2578385",
+      "email": "dd-inland@ap.gov.in",
+      "sort_order": 4,
+      "status": null,
+      "created_by": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    }
+  ],
+  "district_offices": [
+    {
+      "id": 1,
+      "district": "Visakhapatnam",
+      "address": "Office of the Assistant Director of Fisheries, Visakhapatnam",
+      "phone": "0891-2567890",
+      "email": "adf-vsp@fisheries.ap.gov.in",
+      "status": null,
+      "created_by": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 2,
+      "district": "East Godavari",
+      "address": "Office of the Assistant Director of Fisheries, Kakinada",
+      "phone": "0884-2345678",
+      "email": "adf-egd@fisheries.ap.gov.in",
+      "status": null,
+      "created_by": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 3,
+      "district": "West Godavari",
+      "address": "Office of the Assistant Director of Fisheries, Eluru",
+      "phone": "08812-234567",
+      "email": "adf-wgd@fisheries.ap.gov.in",
+      "status": null,
+      "created_by": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 4,
+      "district": "Krishna",
+      "address": "Office of the Assistant Director of Fisheries, Machilipatnam",
+      "phone": "08672-234567",
+      "email": "adf-krs@fisheries.ap.gov.in",
+      "status": null,
+      "created_by": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 5,
+      "district": "Guntur",
+      "address": "Office of the Assistant Director of Fisheries, Guntur",
+      "phone": "0863-2345678",
+      "email": "adf-gnt@fisheries.ap.gov.in",
+      "status": null,
+      "created_by": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 6,
+      "district": "Prakasam",
+      "address": "Office of the Assistant Director of Fisheries, Ongole",
+      "phone": "08592-234567",
+      "email": "adf-pkm@fisheries.ap.gov.in",
+      "status": null,
+      "created_by": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 7,
+      "district": "Nellore",
+      "address": "Office of the Assistant Director of Fisheries, Nellore",
+      "phone": "0861-2345678",
+      "email": "adf-nlr@fisheries.ap.gov.in",
+      "status": null,
+      "created_by": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "id": 8,
+      "district": "Srikakulam",
+      "address": "Office of the Assistant Director of Fisheries, Srikakulam",
+      "phone": "08942-234567",
+      "email": "adf-skm@fisheries.ap.gov.in",
+      "status": null,
+      "created_by": null,
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    }
+  ],
+  "media": [],
+  "redirects": [],
+  "site_settings": [
+    {
+      "key": "site_name_en",
+      "value": "Department of Fisheries, Government of Andhra Pradesh",
+      "created_at": "2026-08-15 06:27:49",
+      "updated_at": "2026-08-15 06:27:49"
+    },
+    {
+      "key": "site_name_te",
+      "value": "ఆంధ్రప్రదేశ్ ప్రభుత్వ మత్స్యశాఖ",
+      "created_at": "2026-08-15 06:27:49",
+      "updated_at": "2026-08-15 06:27:49"
+    },
+    {
+      "key": "site_tagline_en",
+      "value": "Empowering Fisheries, Enriching Livelihoods",
+      "created_at": "2026-08-15 06:27:49",
+      "updated_at": "2026-08-15 06:27:49"
+    },
+    {
+      "key": "site_tagline_te",
+      "value": "మత్స్యసంపదను శక్తివంతం చేయడం, జీవనోపాధిని సుసంపన్నం చేయడం",
+      "created_at": "2026-08-15 06:27:49",
+      "updated_at": "2026-08-15 06:27:49"
+    },
+    {
+      "key": "contact_address",
+      "value": "Department of Fisheries, 3rd Floor, APFDC Building, Opposite Indira Gandhi Municipal Stadium, M.G. Road, Vijayawada - 520010, Andhra Pradesh, India",
+      "created_at": "2026-08-15 06:27:49",
+      "updated_at": "2026-08-15 06:27:49"
+    },
+    {
+      "key": "contact_phone",
+      "value": "+91-0866-2578382",
+      "created_at": "2026-08-15 06:27:49",
+      "updated_at": "2026-08-15 06:27:49"
+    },
+    {
+      "key": "contact_email",
+      "value": "commr-fisheries@ap.gov.in",
+      "created_at": "2026-08-15 06:27:49",
+      "updated_at": "2026-08-15 06:27:49"
+    },
+    {
+      "key": "social_twitter",
+      "value": "https://twitter.com/APFisheries",
+      "created_at": "2026-08-15 06:27:49",
+      "updated_at": "2026-08-15 06:27:49"
+    },
+    {
+      "key": "social_facebook",
+      "value": "",
+      "created_at": "2026-08-15 06:27:49",
+      "updated_at": "2026-08-15 06:27:49"
+    },
+    {
+      "key": "social_youtube",
+      "value": "",
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "key": "default_og_image",
+      "value": "",
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "key": "analytics_id",
+      "value": "",
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "key": "header_nav",
+      "value": "[{\"label_en\":\"Home\",\"label_te\":\"హోమ్\",\"href\":\"/\"},{\"label_en\":\"About Us\",\"label_te\":\"మా గురించి\",\"href\":\"/about-us\"},{\"label_en\":\"Organization\",\"label_te\":\"సంస్థ\",\"href\":\"/organization-structure\"},{\"label_en\":\"Schemes\",\"label_te\":\"పథకాలు\",\"href\":\"/schemes\"},{\"label_en\":\"Acts & G.O.s\",\"label_te\":\"చట్టాలు & జీ.ఓ.లు\",\"href\":\"/acts-and-gos\"},{\"label_en\":\"Notifications\",\"label_te\":\"నోటిఫికేషన్లు\",\"href\":\"/notifications\"},{\"label_en\":\"Events & Gallery\",\"label_te\":\"ఈవెంట్లు & గ్యాలరీ\",\"href\":\"/events-and-gallery\"},{\"label_en\":\"Publications\",\"label_te\":\"ప్రచురణలు\",\"href\":\"/publications\"},{\"label_en\":\"Contact\",\"label_te\":\"సంప్రదించండి\",\"href\":\"/contact-us\"}]",
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "key": "footer_nav",
+      "value": "[{\"label_en\":\"RTI\",\"label_te\":\"ఆర్.టి.ఐ\",\"href\":\"/rti\"},{\"label_en\":\"Grievance\",\"label_te\":\"ఫిర్యాదు\",\"href\":\"/grievance\"},{\"label_en\":\"Sitemap\",\"label_te\":\"సైట్‌మ్యాప్\",\"href\":\"/sitemap\"}]",
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    },
+    {
+      "key": "robots_allow_list",
+      "value": "[\"Googlebot\",\"Bingbot\",\"GPTBot\",\"ClaudeBot\",\"PerplexityBot\",\"Slurp\",\"DuckDuckBot\"]",
+      "created_at": "2026-08-15 06:27:50",
+      "updated_at": "2026-08-15 06:27:50"
+    }
+  ],
+  "content_versions": []
+}
