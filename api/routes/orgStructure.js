@@ -1,7 +1,7 @@
 const express = require('express');
 const { getDb } = require('../db/schema');
 const { authMiddleware } = require('../middleware/auth');
-const { anyRole, adminOnly } = require('../middleware/roles');
+const { editorOrAdmin, adminOnly } = require('../middleware/roles');
 
 const router = express.Router();
 
@@ -30,7 +30,7 @@ router.get('/:id', (req, res) => {
 });
 
 // POST /api/org-structure
-router.post('/', authMiddleware, anyRole, (req, res) => {
+router.post('/', authMiddleware, editorOrAdmin, (req, res) => {
   try {
     const db = getDb();
     const { name, designation, office, contact, email, photo_path, sort_order } = req.body;
@@ -45,7 +45,7 @@ router.post('/', authMiddleware, anyRole, (req, res) => {
 });
 
 // PUT /api/org-structure/:id
-router.put('/:id', authMiddleware, anyRole, (req, res) => {
+router.put('/:id', authMiddleware, editorOrAdmin, (req, res) => {
   try {
     const db = getDb();
     const existing = db.prepare('SELECT * FROM org_structure WHERE id = ?').get(req.params.id);

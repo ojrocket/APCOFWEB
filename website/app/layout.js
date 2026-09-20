@@ -1,11 +1,18 @@
 import React from 'react';
 import '../styles/globals.css';
 
+import AuthBanner from '../components/AuthBanner';
+import { cookies } from 'next/headers';
+
 export const metadata = {
   title: 'Department of Fisheries, Government of Andhra Pradesh',
   description: 'Official Portal of the Department of Fisheries, Government of Andhra Pradesh. Find subsidy schemes, guidelines, Acts & G.O.s, and notification announcements.',
-  viewport: 'width=device-width, initial-scale=1',
   robots: 'index, follow',
+};
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
 };
 
 async function fetchSettings() {
@@ -47,6 +54,9 @@ export default async function RootLayout({ children }) {
   const settings = await fetchSettings();
   const headerLinks = JSON.parse(settings.header_nav || '[]');
   const footerLinks = JSON.parse(settings.footer_nav || '[]');
+  
+  const cookieStore = cookies();
+  const userJson = cookieStore.get('reader_user')?.value;
 
   // JSON-LD structured data for SEO compliance
   const jsonLd = {
@@ -81,8 +91,9 @@ export default async function RootLayout({ children }) {
         <div className="govt-banner">
           <div className="container" style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span>GOVERNMENT OF ANDHRA PRADESH | ఆంధ్రప్రదేశ్ ప్రభుత్వం</span>
-            <div>
-              <a href="/admin/login" className="govt-banner-link" style={{ marginRight: '1rem' }}>CMS Login</a>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <AuthBanner userJson={userJson} />
+              <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.3)', margin: '0 1rem' }}></div>
               <a href="#main-content" className="govt-banner-link">Skip to main content</a>
             </div>
           </div>

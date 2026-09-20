@@ -19,6 +19,7 @@ function seed() {
   const adminHash = bcrypt.hashSync('admin123', 10);
   const approverHash = bcrypt.hashSync('approver123', 10);
   const editorHash = bcrypt.hashSync('editor123', 10);
+  const readerHash = bcrypt.hashSync('reader123', 10);
 
   const insertUser = db.prepare(`
     INSERT INTO users (username, email, password_hash, display_name, role)
@@ -28,6 +29,7 @@ function seed() {
   insertUser.run('admin', 'admin@fisheries.ap.gov.in', adminHash, 'Site Administrator', 'admin');
   insertUser.run('approver', 'approver@fisheries.ap.gov.in', approverHash, 'Content Approver', 'approver');
   insertUser.run('editor', 'editor@fisheries.ap.gov.in', editorHash, 'Content Editor', 'editor');
+  insertUser.run('reader', 'reader@fisheries.ap.gov.in', readerHash, 'Library Reader', 'reader');
 
   console.log('  ✓ Users created (admin/admin123, approver/approver123, editor/editor123)');
 
@@ -240,6 +242,124 @@ function seed() {
   );
 
   console.log('  ✓ Sample events seeded');
+
+  // Seed publications — 24 fisheries-related books across 7 categories
+  const insertPublication = db.prepare(`
+    INSERT INTO publications (slug, title_en, title_te, year, category, pdf_path, seo_title, seo_description, status, created_by, published_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'published', 1, datetime('now'))
+  `);
+
+  // ─── Annual Administrative Reports (4 books) ───
+  insertPublication.run(
+    'annual-report-2025-26', 'Annual Administrative Report 2025-26', 'వార్షిక పరిపాలన నివేదిక 2025-26', '2026', 'annual_report',
+    '', 'Annual Administrative Report 2025-26 | AP Fisheries', 'Official annual administrative report of the Department of Fisheries, AP for the year 2025-26.'
+  );
+  insertPublication.run(
+    'annual-report-2024-25', 'Annual Administrative Report 2024-25', 'వార్షిక పరిపాలన నివేదిక 2024-25', '2025', 'annual_report',
+    '', 'Annual Administrative Report 2024-25 | AP Fisheries', 'Official annual administrative report of the Department of Fisheries, AP for the year 2024-25.'
+  );
+  insertPublication.run(
+    'annual-report-2023-24', 'Annual Administrative Report 2023-24', 'వార్షిక పరిపాలన నివేదిక 2023-24', '2024', 'annual_report',
+    '', 'Annual Administrative Report 2023-24 | AP Fisheries', 'Official annual administrative report of the Department of Fisheries, AP for the year 2023-24.'
+  );
+  insertPublication.run(
+    'annual-report-2022-23', 'Annual Administrative Report 2022-23', 'వార్షిక పరిపాలన నివేదిక 2022-23', '2023', 'annual_report',
+    '', 'Annual Administrative Report 2022-23 | AP Fisheries', 'Official annual administrative report of the Department of Fisheries, AP for the year 2022-23.'
+  );
+
+  // ─── Fisheries Statistics (3 books) ───
+  insertPublication.run(
+    'fisheries-statistics-2026', 'Andhra Pradesh Fisheries Statistics 2026', 'ఆంధ్రప్రదేశ్ మత్స్య గణాంకాలు 2026', '2026', 'statistics',
+    '', 'AP Fisheries Statistics 2026', 'Comprehensive fisheries statistics for Andhra Pradesh covering fish production, exports, and aquaculture data.'
+  );
+  insertPublication.run(
+    'fisheries-statistics-2025', 'Andhra Pradesh Fisheries Statistics 2025', 'ఆంధ్రప్రదేశ్ మత్స్య గణాంకాలు 2025', '2025', 'statistics',
+    '', 'AP Fisheries Statistics 2025', 'State-level fisheries statistics covering marine and inland fish production data for 2025.'
+  );
+  insertPublication.run(
+    'fish-production-atlas', 'Fish Production Atlas of Andhra Pradesh', 'ఆంధ్రప్రదేశ్ చేపల ఉత్పత్తి అట్లాస్', '2024', 'statistics',
+    '', 'Fish Production Atlas of AP', 'District-wise fish production atlas with maps, charts, and data tables for Andhra Pradesh.'
+  );
+
+  // ─── Aquaculture & Fish Farming (4 books) ───
+  insertPublication.run(
+    'shrimp-farming-best-practices', 'Best Practices in Shrimp Farming', 'రొయ్యల పెంపకంలో ఉత్తమ పద్ధతులు', '2025', 'aquaculture',
+    '', 'Shrimp Farming Best Practices | AP Fisheries', 'Guide to best management practices for sustainable shrimp farming in Andhra Pradesh.'
+  );
+  insertPublication.run(
+    'freshwater-aquaculture-handbook', 'Freshwater Aquaculture in Andhra Pradesh', 'ఆంధ్రప్రదేశ్‌లో మంచినీటి జల సాగు', '2024', 'aquaculture',
+    '', 'Freshwater Aquaculture Handbook | AP Fisheries', 'Comprehensive guide to freshwater fish culture including carp, tilapia, and pangasius farming.'
+  );
+  insertPublication.run(
+    'fish-seed-production-manual', 'Fish Seed Production and Hatchery Management', 'చేపల విత్తన ఉత్పత్తి మరియు హ్యాచరీ నిర్వహణ', '2024', 'aquaculture',
+    '', 'Fish Seed Production Manual | AP Fisheries', 'Technical manual on fish seed production, hatchery operations, and broodstock management.'
+  );
+  insertPublication.run(
+    'integrated-fish-farming', 'Integrated Fish Farming Systems', 'సమగ్ర చేపల పెంపకం విధానాలు', '2023', 'aquaculture',
+    '', 'Integrated Fish Farming | AP Fisheries', 'Guide to integrated fish-rice, fish-poultry, and fish-vegetable farming systems.'
+  );
+
+  // ─── Marine Fisheries (3 books) ───
+  insertPublication.run(
+    'marine-fisheries-census-2025', 'Marine Fisheries Census of Andhra Pradesh 2025', 'ఆంధ్రప్రదేశ్ సముద్ర మత్స్య జనగణన 2025', '2025', 'marine',
+    '', 'Marine Fisheries Census 2025 | AP', 'Complete marine fisheries census data including fishing villages, mechanized boats, and fisherfolk population.'
+  );
+  insertPublication.run(
+    'deep-sea-fishing-guide', 'Deep Sea Fishing Operations — A Technical Guide', 'లోతైన సముద్ర ఫిషింగ్ కార్యకలాపాలు — సాంకేతిక మార్గదర్శి', '2024', 'marine',
+    '', 'Deep Sea Fishing Guide | AP Fisheries', 'Technical guide for deep-sea fishing operations along the East Coast of India.'
+  );
+  insertPublication.run(
+    'coastal-resource-management', 'Coastal Fisheries Resource Management', 'తీర మత్స్య వనరుల నిర్వహణ', '2023', 'marine',
+    '', 'Coastal Resource Management | AP Fisheries', 'Strategies for sustainable management of coastal fisheries resources in Andhra Pradesh.'
+  );
+
+  // ─── Policy & Guidelines (3 books) ───
+  insertPublication.run(
+    'state-fisheries-policy-2025', 'Andhra Pradesh State Fisheries Policy 2025', 'ఆంధ్రప్రదేశ్ రాష్ట్ర మత్స్య విధానం 2025', '2025', 'policy',
+    '', 'AP State Fisheries Policy 2025', 'Official state fisheries policy framework for sustainable development of the fisheries sector.'
+  );
+  insertPublication.run(
+    'aquaculture-regulatory-framework', 'Aquaculture Regulatory Framework and Guidelines', 'జల సాగు నియంత్రణ ఫ్రేమ్‌వర్క్ మరియు మార్గదర్శకాలు', '2024', 'policy',
+    '', 'Aquaculture Regulatory Framework | AP', 'Regulatory guidelines for aquaculture operations, licensing, and environmental compliance.'
+  );
+  insertPublication.run(
+    'fishing-ban-guidelines', 'Seasonal Fishing Ban — Guidelines and Procedures', 'సీజనల్ ఫిషింగ్ నిషేధం — మార్గదర్శకాలు మరియు విధానాలు', '2024', 'policy',
+    '', 'Fishing Ban Guidelines | AP Fisheries', 'Official guidelines for the annual seasonal fishing ban along the East Coast.'
+  );
+
+  // ─── Research & Technical Reports (4 books) ───
+  insertPublication.run(
+    'fish-disease-management', 'Fish Disease Identification and Management', 'చేపల వ్యాధి గుర్తింపు మరియు నిర్వహణ', '2025', 'research',
+    '', 'Fish Disease Management | AP Fisheries', 'Research report on common fish diseases, diagnostics, and treatment protocols for aquaculture.'
+  );
+  insertPublication.run(
+    'climate-change-fisheries-impact', 'Impact of Climate Change on Fisheries in Andhra Pradesh', 'ఆంధ్రప్రదేశ్‌లో మత్స్యసంపదపై వాతావరణ మార్పు ప్రభావం', '2025', 'research',
+    '', 'Climate Change Impact on AP Fisheries', 'Research findings on climate change effects on fish stocks, breeding patterns, and coastal livelihoods.'
+  );
+  insertPublication.run(
+    'fish-feed-nutrition-study', 'Advances in Fish Feed and Nutrition', 'చేపల మేత మరియు పోషణలో పురోగతి', '2024', 'research',
+    '', 'Fish Feed and Nutrition Research | AP', 'Latest research on formulated fish feeds, nutritional requirements, and cost-effective feeding strategies.'
+  );
+  insertPublication.run(
+    'biodiversity-aquatic-ecosystems', 'Biodiversity of Aquatic Ecosystems in AP', 'ఆంధ్రప్రదేశ్ జల పర్యావరణ వ్యవస్థల జీవవైవిధ్యం', '2023', 'research',
+    '', 'Aquatic Biodiversity Report | AP Fisheries', 'Comprehensive survey of biodiversity in rivers, reservoirs, and coastal waters of Andhra Pradesh.'
+  );
+
+  // ─── Handbooks & Manuals (3 books) ───
+  insertPublication.run(
+    'fishermen-welfare-schemes-guide', 'Fishermen Welfare Schemes — A Complete Guide', 'మత్స్యకారుల సంక్షేమ పథకాలు — సంపూర్ణ మార్గదర్శి', '2025', 'handbook',
+    '', 'Fishermen Welfare Schemes Guide | AP', 'Comprehensive handbook covering all welfare schemes available for fishermen in Andhra Pradesh.'
+  );
+  insertPublication.run(
+    'fish-processing-quality-manual', 'Fish Processing and Quality Control Manual', 'చేపల ప్రాసెసింగ్ మరియు నాణ్యత నియంత్రణ మాన్యువల్', '2024', 'handbook',
+    '', 'Fish Processing Quality Manual | AP', 'Training manual on fish handling, processing techniques, and HACCP quality standards.'
+  );
+  insertPublication.run(
+    'fisheries-extension-officers-manual', 'Fisheries Extension Officers Field Manual', 'మత్స్య విస్తరణ అధికారుల క్షేత్ర మాన్యువల్', '2024', 'handbook',
+    '', 'Extension Officers Field Manual | AP Fisheries', 'Field manual for fisheries extension officers covering extension methodologies and field protocols.'
+  );
+
+  console.log('  ✓ Sample publications seeded (24 books across 7 categories)');
 
   db.close();
   console.log('\n✅ Database seeded successfully!');

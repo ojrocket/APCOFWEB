@@ -6,19 +6,21 @@ const Sidebar = () => {
   const { user, hasRole } = useAuth();
 
   const menuItems = [
-    { label: 'Dashboard', path: '/admin/dashboard', roles: ['editor', 'approver', 'admin'] },
-    { label: 'Pages', path: '/admin/pages', roles: ['editor', 'approver', 'admin'] },
+    { label: 'Dashboard', path: '/admin/dashboard', roles: ['editor', 'admin'] },
+    { label: 'Pages', path: '/admin/pages', roles: ['editor', 'admin'] },
     { label: 'Schemes', path: '/admin/schemes', roles: ['editor', 'approver', 'admin'] },
     { label: 'Acts & G.O.s', path: '/admin/acts', roles: ['editor', 'approver', 'admin'] },
-    { label: 'Notifications', path: '/admin/notifications', roles: ['editor', 'approver', 'admin'] },
-    { label: 'Events & Gallery', path: '/admin/events', roles: ['editor', 'approver', 'admin'] },
-    { label: 'Publications', path: '/admin/publications', roles: ['editor', 'approver', 'admin'] },
-    { label: 'Org Structure', path: '/admin/org-structure', roles: ['editor', 'approver', 'admin'] },
-    { label: 'District Offices', path: '/admin/district-offices', roles: ['editor', 'approver', 'admin'] },
+    { label: 'Notifications', path: '/admin/notifications', roles: ['editor', 'admin'] },
+    { label: 'Events & Gallery', path: '/admin/events', roles: ['editor', 'admin'] },
+    { label: 'Publications', path: '/admin/publications', roles: ['editor', 'admin'] },
+    { label: 'Org Structure', path: '/admin/org-structure', roles: ['editor', 'admin'] },
+    { label: 'District Offices', path: '/admin/district-offices', roles: ['editor', 'admin'] },
     { label: 'Media Library', path: '/admin/media', roles: ['editor', 'approver', 'admin'] },
+    { label: 'Borrow Requests', path: '/admin/borrow-requests', roles: ['approver', 'admin'] },
     { label: 'Site Settings', path: '/admin/settings', roles: ['admin'] },
     { label: 'Redirects', path: '/admin/redirects', roles: ['admin'] },
     { label: 'User Accounts', path: '/admin/users', roles: ['admin'] },
+    { label: 'Student Access', path: '/admin/student-access', roles: ['admin'] },
   ];
 
   const visibleItems = menuItems.filter(item => hasRole(item.roles));

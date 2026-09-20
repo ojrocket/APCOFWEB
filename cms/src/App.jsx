@@ -16,14 +16,24 @@ import MediaLibrary from './pages/MediaLibrary';
 import SiteSettings from './pages/SiteSettings';
 import RedirectsManager from './pages/RedirectsManager';
 import UsersManager from './pages/UsersManager';
+import UserLogin from './pages/UserLogin';
+import UserLibrary from './pages/UserLibrary';
+import UserContentPage from './pages/UserContentPage';
+import Home from './pages/Home';
+import UserRequestAccess from './pages/UserRequestAccess';
+import StudentAccessManager from './pages/StudentAccessManager';
+import BorrowRequestsManager from './pages/BorrowRequestsManager';
 
 function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          {/* Public Login Route */}
+          <Route path="/" element={<Navigate to="/home" replace />} />
+          <Route path="/home" element={<Home />} />
           <Route path="/admin/login" element={<Login />} />
+          <Route path="/user/login" element={<UserLogin />} />
+          <Route path="/user/request-access" element={<UserRequestAccess />} />
 
           {/* Protected Admin Shell Routes */}
           <Route path="/admin" element={<Layout />}>
@@ -41,10 +51,19 @@ function App() {
             <Route path="settings" element={<SiteSettings />} />
             <Route path="redirects" element={<RedirectsManager />} />
             <Route path="users" element={<UsersManager />} />
+            <Route path="student-access" element={<StudentAccessManager />} />
+            <Route path="borrow-requests" element={<BorrowRequestsManager />} />
           </Route>
 
+          <Route path="/student/library" element={<UserLibrary />} />
+          <Route path="/user/library" element={<Navigate to="/student/library" replace />} />
+          <Route path="/user/events" element={<UserContentPage type="events" />} />
+          <Route path="/user/district-offices" element={<UserContentPage type="offices" />} />
+          <Route path="/user/acts" element={<UserContentPage type="acts" />} />
+          <Route path="/user/pages" element={<UserContentPage type="pages" />} />
+
           {/* Catch-all Redirect */}
-          <Route path="*" element={<Navigate to="/admin/login" replace />} />
+          <Route path="*" element={<Navigate to="/home" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

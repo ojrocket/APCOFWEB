@@ -12,6 +12,8 @@ if (!fs.existsSync(dir)) {
 // Initial empty database state
 const defaultDb = {
   users: [],
+  students: [],
+  student_requests: [],
   pages: [],
   schemes: [],
   acts_gos: [],
@@ -19,6 +21,7 @@ const defaultDb = {
   events: [],
   event_images: [],
   publications: [],
+  borrow_requests: [],
   org_structure: [],
   district_offices: [],
   media: [],
@@ -305,7 +308,7 @@ class PreparedStatement {
       return parseInt(row.id) === parseInt(params[0]);
     }
     if (condStr === 'username = ? AND is_active = 1') {
-      return row.username === params[0] && row.is_active === 1;
+      return row.username === params[0] && (row.is_active === 1 || row.is_active === undefined);
     }
     if (condStr === 'key = ?') {
       return row.key === params[0];

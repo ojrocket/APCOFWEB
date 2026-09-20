@@ -15,8 +15,8 @@ const Login = () => {
     setErr('');
     setLoading(true);
     try {
-      await login(username, password);
-      navigate('/admin/dashboard');
+      const loggedInUser = await login(username, password);
+      navigate(loggedInUser.role === 'approver' ? '/admin/borrow-requests' : '/admin/dashboard');
     } catch (error) {
       setErr(error.message || 'Login failed. Please check credentials.');
     } finally {

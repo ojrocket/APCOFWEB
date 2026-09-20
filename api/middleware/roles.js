@@ -22,6 +22,8 @@ function requireRole(...roles) {
 // Convenience role checks
 const adminOnly = requireRole('admin');
 const approverOrAdmin = requireRole('approver', 'admin');
+const editorOrAbove = requireRole('editor', 'approver', 'admin');
+const editorOrAdmin = requireRole('editor', 'admin');
 const anyRole = requireRole('editor', 'approver', 'admin');
 
-module.exports = { requireRole, adminOnly, approverOrAdmin, anyRole };
+module.exports = { requireRole, adminOnly, approverOrAdmin, editorOrAbove, editorOrAdmin, anyRole };

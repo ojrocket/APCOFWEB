@@ -1,7 +1,7 @@
 const express = require('express');
 const { getDb } = require('../db/schema');
 const { authMiddleware } = require('../middleware/auth');
-const { anyRole, adminOnly } = require('../middleware/roles');
+const { editorOrAdmin, adminOnly } = require('../middleware/roles');
 
 const router = express.Router();
 
@@ -48,7 +48,7 @@ router.get('/:slug', (req, res) => {
 });
 
 // POST /api/events
-router.post('/', authMiddleware, anyRole, (req, res) => {
+router.post('/', authMiddleware, editorOrAdmin, (req, res) => {
   try {
     const db = getDb();
     const { title_en, title_te, date, location_en, location_te, description_en, description_te, featured_image, seo_title, seo_description, images } = req.body;
@@ -78,7 +78,7 @@ router.post('/', authMiddleware, anyRole, (req, res) => {
 });
 
 // PUT /api/events/:id
-router.put('/:id', authMiddleware, anyRole, (req, res) => {
+router.put('/:id', authMiddleware, editorOrAdmin, (req, res) => {
   try {
     const db = getDb();
     const existing = db.prepare('SELECT * FROM events WHERE id = ?').get(req.params.id);

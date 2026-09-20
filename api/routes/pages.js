@@ -1,7 +1,7 @@
 const express = require('express');
 const { getDb } = require('../db/schema');
 const { authMiddleware } = require('../middleware/auth');
-const { anyRole, approverOrAdmin, adminOnly } = require('../middleware/roles');
+const { editorOrAdmin, approverOrAdmin, adminOnly } = require('../middleware/roles');
 
 const router = express.Router();
 
@@ -68,7 +68,7 @@ router.get('/:slug', (req, res) => {
 });
 
 // POST /api/pages - Create page
-router.post('/', authMiddleware, anyRole, (req, res) => {
+router.post('/', authMiddleware, editorOrAdmin, (req, res) => {
   try {
     const db = getDb();
     const { title_en, title_te, body_en, body_te, seo_title, seo_description, og_image, canonical_override } = req.body;
@@ -94,7 +94,7 @@ router.post('/', authMiddleware, anyRole, (req, res) => {
 });
 
 // PUT /api/pages/:id - Update page
-router.put('/:id', authMiddleware, anyRole, (req, res) => {
+router.put('/:id', authMiddleware, editorOrAdmin, (req, res) => {
   try {
     const db = getDb();
     const existing = db.prepare('SELECT * FROM pages WHERE id = ?').get(req.params.id);
@@ -155,7 +155,7 @@ router.delete('/:id', authMiddleware, adminOnly, (req, res) => {
 });
 
 // GET /api/pages/:id/versions - Get version history
-router.get('/:id/versions', authMiddleware, anyRole, (req, res) => {
+router.get('/:id/versions', authMiddleware, editorOrAdmin, (req, res) => {
   try {
     const db = getDb();
     const versions = db.prepare(`

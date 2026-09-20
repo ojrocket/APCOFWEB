@@ -4,8 +4,12 @@ import '../../styles/globals.css';
 export const metadata = {
   title: 'మత్స్యశాఖ, ఆంధ్రప్రదేశ్ ప్రభుత్వం',
   description: 'ఆంధ్రప్రదేశ్ ప్రభుత్వ మత్స్యశాఖ అధికారిక పోర్టల్. సబ్సిడీ పథకాలు, మార్గదర్శకాలు, చట్టాలు & జీ.ఓ.లు మరియు నోటిఫికేషన్ ప్రకటనలను ఇక్కడ కనుగొనండి.',
-  viewport: 'width=device-width, initial-scale=1',
   robots: 'index, follow',
+};
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
 };
 
 async function fetchSettings() {
@@ -56,7 +60,6 @@ export default async function TeluguLayout({ children }) {
           <div className="container" style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span>GOVERNMENT OF ANDHRA PRADESH | ఆంధ్రప్రదేశ్ ప్రభుత్వం</span>
             <div>
-              <a href="/admin/login" className="govt-banner-link" style={{ marginRight: '1rem' }}>CMS లాగిన్</a>
               <a href="#main-content" className="govt-banner-link">ముఖ్యమైన విషయానికి వెళ్ళండి</a>
             </div>
           </div>

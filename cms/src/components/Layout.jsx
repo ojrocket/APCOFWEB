@@ -1,10 +1,11 @@
 import React from 'react';
-import { Outlet, Navigate } from 'react-router-dom';
+import { Outlet, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import Sidebar from './Sidebar';
 
 const Layout = () => {
   const { user, loading, logout } = useAuth();
+  const location = useLocation();
 
   if (loading) {
     return <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>Loading session...</div>;
@@ -12,6 +13,13 @@ const Layout = () => {
 
   if (!user) {
     return <Navigate to="/admin/login" replace />;
+  }
+
+  const approverPaths = ['/admin/media', '/admin/acts', '/admin/schemes', '/admin/borrow-requests'];
+  const approverHasAccess = approverPaths.some((path) => location.pathname === path || location.pathname.startsWith(`${path}/`));
+  if (user.role === 'reader' || (user.role === 'approver' && !approverHasAccess)) {
+    logout();
+    return <Navigate to={user.role === 'approver' ? '/admin/acts' : '/admin/login'} replace />;
   }
 
   const handleLogout = (e) => {

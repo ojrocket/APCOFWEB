@@ -22,8 +22,29 @@ function initializeSchema(db) {
       email TEXT UNIQUE NOT NULL,
       password_hash TEXT NOT NULL,
       display_name TEXT NOT NULL,
-      role TEXT NOT NULL CHECK(role IN ('editor', 'approver', 'admin')),
+      role TEXT NOT NULL CHECK(role IN ('reader', 'editor', 'approver', 'admin')),
       is_active INTEGER DEFAULT 1,
+      created_at TEXT DEFAULT (datetime('now')),
+      updated_at TEXT DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS students (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      roll_number TEXT UNIQUE NOT NULL,
+      year_of_study TEXT NOT NULL,
+      imported_at TEXT DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS student_requests (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      roll_number TEXT NOT NULL,
+      year_of_study TEXT NOT NULL,
+      email TEXT DEFAULT '',
+      display_name TEXT NOT NULL,
+      password_hash TEXT NOT NULL,
+      is_outsider INTEGER DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'pending',
+      reviewed_by INTEGER REFERENCES users(id),
       created_at TEXT DEFAULT (datetime('now')),
       updated_at TEXT DEFAULT (datetime('now'))
     );
@@ -161,7 +182,8 @@ function initializeSchema(db) {
       title_te TEXT DEFAULT '',
       year TEXT DEFAULT '',
       category TEXT DEFAULT '',
-      pdf_path TEXT DEFAULT '',
+      pdf_path TEXT NOT NULL,
+      cover_image TEXT,
       seo_title TEXT DEFAULT '',
       seo_description TEXT DEFAULT '',
       status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft', 'review', 'published')),
@@ -170,6 +192,20 @@ function initializeSchema(db) {
       created_at TEXT DEFAULT (datetime('now')),
       updated_at TEXT DEFAULT (datetime('now')),
       published_at TEXT
+    );
+
+    -- Student library borrow requests
+    CREATE TABLE IF NOT EXISTS borrow_requests (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      publication_id INTEGER NOT NULL REFERENCES publications(id),
+      reader_id INTEGER NOT NULL REFERENCES users(id),
+      status TEXT NOT NULL DEFAULT 'pending',
+      requested_at TEXT DEFAULT (datetime('now')),
+      reviewed_by INTEGER REFERENCES users(id),
+      reviewed_at TEXT,
+      due_date TEXT,
+      returned_at TEXT,
+      notes TEXT DEFAULT ''
     );
 
     -- Organization Structure / Staff Directory

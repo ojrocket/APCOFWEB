@@ -1,7 +1,7 @@
 const express = require('express');
 const { getDb } = require('../db/schema');
 const { authMiddleware } = require('../middleware/auth');
-const { anyRole, adminOnly } = require('../middleware/roles');
+const { editorOrAdmin, adminOnly } = require('../middleware/roles');
 
 const router = express.Router();
 
@@ -27,7 +27,7 @@ router.get('/:id', (req, res) => {
   } catch (err) { console.error('Get office error:', err); res.status(500).json({ error: 'Internal server error' }); }
 });
 
-router.post('/', authMiddleware, anyRole, (req, res) => {
+router.post('/', authMiddleware, editorOrAdmin, (req, res) => {
   try {
     const db = getDb();
     const { district, address, phone, email, map_link } = req.body;
@@ -41,7 +41,7 @@ router.post('/', authMiddleware, anyRole, (req, res) => {
   } catch (err) { console.error('Create office error:', err); res.status(500).json({ error: 'Internal server error' }); }
 });
 
-router.put('/:id', authMiddleware, anyRole, (req, res) => {
+router.put('/:id', authMiddleware, editorOrAdmin, (req, res) => {
   try {
     const db = getDb();
     const existing = db.prepare('SELECT * FROM district_offices WHERE id = ?').get(req.params.id);

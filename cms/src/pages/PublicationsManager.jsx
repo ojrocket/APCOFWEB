@@ -11,6 +11,7 @@ const PublicationsManager = () => {
   const [loading, setLoading] = useState(true);
   const [editingPublication, setEditingPublication] = useState(null);
   const [formData, setFormData] = useState({});
+  const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
     fetchPublications();
@@ -28,6 +29,11 @@ const PublicationsManager = () => {
       setLoading(false);
     }
   };
+
+  const filteredPublications = publications.filter(pub => 
+    pub.title_en?.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    pub.year?.toString().includes(searchTerm)
+  );
 
   const handleEdit = (pub) => {
     setEditingPublication(pub);
@@ -83,6 +89,16 @@ const PublicationsManager = () => {
   };
 
   const columns = [
+    {
+      header: 'Cover',
+      render: (row) => row.cover_image ? (
+        <img src={row.cover_image} alt="Cover" style={{ width: '40px', height: '56px', objectFit: 'cover', borderRadius: '4px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }} />
+      ) : (
+        <div style={{ width: '40px', height: '56px', background: '#e2e8f0', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <span style={{ fontSize: '10px', color: '#94a3b8' }}>PDF</span>
+        </div>
+      )
+    },
     { header: 'Title (English)', field: 'title_en' },
     { header: 'Year', field: 'year' },
     {
@@ -92,6 +108,18 @@ const PublicationsManager = () => {
     {
       header: 'Status',
       render: (row) => <span className={`badge badge-${row.status}`}>{row.status}</span>
+    },
+    {
+      header: 'Actions',
+      render: (row) => (
+        <div style={{ display: 'flex', gap: '0.5rem' }}>
+          {row.pdf_path && (
+            <a href={row.pdf_path} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+              Download PDF
+            </a>
+          )}
+        </div>
+      )
     }
   ];
 
@@ -102,9 +130,21 @@ const PublicationsManager = () => {
           <h1 style={{ fontSize: '1.75rem', fontWeight: 700 }}>Publications Manager</h1>
           <p style={{ color: 'var(--text-muted)' }}>Publish department annual reports, statistical reports, and diaries</p>
         </div>
-        {!editingPublication && (
-          <button className="btn btn-primary" onClick={handleCreate}>+ Create Publication</button>
-        )}
+        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+          {!editingPublication && (
+            <input
+              type="text"
+              placeholder="Search publications..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="form-control"
+              style={{ width: '250px' }}
+            />
+          )}
+          {!editingPublication && hasRole(['editor', 'approver', 'admin']) && (
+            <button className="btn btn-primary" onClick={handleCreate}>+ Create Publication</button>
+          )}
+        </div>
       </div>
 
       {editingPublication ? (
@@ -152,14 +192,22 @@ const PublicationsManager = () => {
                 onChange={(e) => handleValueChange('category', e.target.value)}
               >
                 <option value="annual_report">Annual Administrative Report</option>
-                <option value="statistics">Fisheries Statistics Report</option>
-                <option value="newsletter">Department Newsletter / Magazine</option>
-                <option value="diary">Fisheries Department Diary</option>
+                <option value="statistics">Fisheries Statistics</option>
+                <option value="aquaculture">Aquaculture & Fish Farming</option>
+                <option value="marine">Marine Fisheries</option>
+                <option value="policy">Policy & Guidelines</option>
+                <option value="research">Research & Technical Reports</option>
+                <option value="handbook">Handbooks & Manuals</option>
               </select>
             </div>
           </div>
 
           <div className="form-row">
+            <MediaPicker
+              label="Cover Image (Thumbnail)"
+              selectedPath={formData.cover_image}
+              onSelect={(path) => handleValueChange('cover_image', path)}
+            />
             <MediaPicker
               label="PDF File Upload"
               selectedPath={formData.pdf_path}
@@ -197,9 +245,9 @@ const PublicationsManager = () => {
         <div className="table-container">
           <DataTable
             columns={columns}
-            data={publications}
+            data={filteredPublications}
             loading={loading}
-            onEdit={handleEdit}
+            onEdit={hasRole(['editor', 'approver', 'admin']) ? handleEdit : null}
             onDelete={hasRole('admin') ? handleDelete : null}
           />
         </div>

@@ -19,17 +19,21 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   }, []);
 
-  const login = async (username, password) => {
+  const login = async (username, password, source = 'cms') => {
     setError(null);
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(source === 'user' ? '/api/auth/user-login' : '/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
+        body: JSON.stringify({ username, password, source })
       });
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data.error || 'Login failed');
+      }
+      // Staff sessions must not be created with a reader account.
+      if (source === 'cms' && data.user && data.user.role === 'reader') {
+        throw new Error('Reader accounts cannot access the CMS. Please use the public website.');
       }
       setToken(data.token);
       setUser(data.user);

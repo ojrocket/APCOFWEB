@@ -27,12 +27,14 @@ app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
 // API Routes
 app.use('/api/auth', require('./routes/auth'));
+app.use('/api/students', require('./routes/students'));
 app.use('/api/pages', require('./routes/pages'));
 app.use('/api/schemes', require('./routes/schemes'));
 app.use('/api/acts', require('./routes/acts'));
 app.use('/api/notifications', require('./routes/notifications'));
 app.use('/api/events', require('./routes/events'));
 app.use('/api/publications', require('./routes/publications'));
+app.use('/api/borrow-requests', require('./routes/borrowRequests'));
 app.use('/api/org-structure', require('./routes/orgStructure'));
 app.use('/api/district-offices', require('./routes/districtOffices'));
 app.use('/api/media', require('./routes/media'));
