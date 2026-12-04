@@ -90,4 +90,60 @@ router.post('/requests/:id/reject', authMiddleware, adminOnly, (req, res) => {
   }
 });
 
+router.get('/password-reset-requests', authMiddleware, adminOnly, (req, res) => {
+  try {
+    const db = getDb();
+    const requests = db.prepare('SELECT * FROM student_password_resets ORDER BY created_at DESC').all();
+    db.close();
+    res.json({ data: requests });
+  } catch (err) {
+    console.error('List password reset requests error:', err);
+    res.status(500).json({ error: 'Unable to load password reset requests.' });
+  }
+});
+
+router.post('/password-reset-requests/:id/approve', authMiddleware, adminOnly, (req, res) => {
+  try {
+    const db = getDb();
+    const request = db.prepare('SELECT * FROM student_password_resets WHERE id = ?').get(req.params.id);
+    if (!request) { db.close(); return res.status(404).json({ error: 'Password reset request not found.' }); }
+    if (request.status !== 'pending') { db.close(); return res.status(409).json({ error: 'This password reset request has already been reviewed.' }); }
+
+    const student = db.prepare('SELECT * FROM users WHERE id = ?').get(request.user_id);
+    if (!student || student.role !== 'reader' || student.is_active !== 1) {
+      db.close();
+      return res.status(409).json({ error: 'The approved student account is no longer active.' });
+    }
+
+    db.prepare("UPDATE users SET password_hash=? WHERE id=?")
+      .run(request.password_hash, request.user_id);
+    const now = new Date().toISOString().replace('T', ' ').substring(0, 19);
+    db.prepare('UPDATE student_password_resets SET status=?, reviewed_by=?, updated_at=? WHERE id=?')
+      .run('approved', req.user.id, now, req.params.id);
+    db.close();
+    res.json({ message: `Password reset approved for ${request.username}.` });
+  } catch (err) {
+    console.error('Approve password reset error:', err);
+    res.status(500).json({ error: 'Unable to approve password reset.' });
+  }
+});
+
+router.post('/password-reset-requests/:id/reject', authMiddleware, adminOnly, (req, res) => {
+  try {
+    const db = getDb();
+    const request = db.prepare('SELECT * FROM student_password_resets WHERE id = ?').get(req.params.id);
+    if (!request) { db.close(); return res.status(404).json({ error: 'Password reset request not found.' }); }
+    if (request.status !== 'pending') { db.close(); return res.status(409).json({ error: 'This password reset request has already been reviewed.' }); }
+
+    const now = new Date().toISOString().replace('T', ' ').substring(0, 19);
+    db.prepare('UPDATE student_password_resets SET status=?, reviewed_by=?, updated_at=? WHERE id=?')
+      .run('rejected', req.user.id, now, req.params.id);
+    db.close();
+    res.json({ message: `Password reset request rejected for ${request.username}.` });
+  } catch (err) {
+    console.error('Reject password reset error:', err);
+    res.status(500).json({ error: 'Unable to reject password reset.' });
+  }
+});
+
 module.exports = router;

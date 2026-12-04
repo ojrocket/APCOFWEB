@@ -1676,6 +1676,43 @@
       "changed_by": null,
       "created_at": "2026-09-01 11:02:03",
       "updated_at": "2026-09-01 11:02:03"
+    },
+    {
+      "id": 49,
+      "collection": 3,
+      "record_id": "{\"title_en\":\"placements in our college are open \",\"title_te\":\"\",\"type\":\"circular\",\"body_en\":\"\",\"body_te\":\"\",\"publish_date\":\"2026-12-04\",\"expiry_date\":\"\",\"attachment_path\":\"\",\"slug\":\"sfhdgafjkf\",\"seo_title\":\"\",\"seo_description\":\"sdofnsfjoidjawpjfeogsdjoifesen\",\"status\":\"draft\"}",
+      "data_json": 1,
+      "changed_by": null,
+      "created_at": "2026-12-04 14:31:53",
+      "updated_at": "2026-12-04 14:31:53"
+    }
+  ],
+  "student_requests": [
+    {
+      "id": 1,
+      "roll_number": "AFC2026-002",
+      "year_of_study": "2",
+      "email": "Jashwanth@fisheries.gov.in",
+      "display_name": "Jashwanth",
+      "password_hash": "$2a$10$5fEWkmfsQ3m3KJQJqjQBbu5B8904vQjKnjQiAqnGcxCt6QBbPRiPG",
+      "is_outsider": 1,
+      "status": "approved",
+      "created_at": "2026-12-04 14:52:56",
+      "updated_at": "2026-12-04 14:53:04",
+      "reviewed_by": 1
+    },
+    {
+      "id": 2,
+      "roll_number": "AFC2026-001",
+      "year_of_study": "2",
+      "email": "jashwanth@fisheries.gov.in",
+      "display_name": "JashwanthOggu",
+      "password_hash": "$2a$10$RRHUHOAcjhl8txWY5hwD8ua03ybhyuNlq3foL2VqRY6EoIiPXJmpq",
+      "is_outsider": 1,
+      "status": "approved",
+      "created_at": "2026-12-04 14:58:30",
+      "updated_at": "2026-12-04 14:58:40",
+      "reviewed_by": 1
     }
   ]
 }

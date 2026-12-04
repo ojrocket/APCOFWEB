@@ -14,6 +14,7 @@ const defaultDb = {
   users: [],
   students: [],
   student_requests: [],
+  student_password_resets: [],
   pages: [],
   schemes: [],
   acts_gos: [],

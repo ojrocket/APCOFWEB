@@ -21,6 +21,7 @@ import UserLibrary from './pages/UserLibrary';
 import UserContentPage from './pages/UserContentPage';
 import Home from './pages/Home';
 import UserRequestAccess from './pages/UserRequestAccess';
+import UserPasswordReset from './pages/UserPasswordReset';
 import StudentAccessManager from './pages/StudentAccessManager';
 import BorrowRequestsManager from './pages/BorrowRequestsManager';
 
@@ -34,6 +35,7 @@ function App() {
           <Route path="/admin/login" element={<Login />} />
           <Route path="/user/login" element={<UserLogin />} />
           <Route path="/user/request-access" element={<UserRequestAccess />} />
+          <Route path="/user/reset-password" element={<UserPasswordReset />} />
 
           {/* Protected Admin Shell Routes */}
           <Route path="/admin" element={<Layout />}>

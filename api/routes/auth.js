@@ -137,6 +137,46 @@ router.post('/student-request', (req, res) => {
   }
 });
 
+router.post('/student-password-reset', (req, res) => {
+  try {
+    const { username, password } = req.body;
+    if (!username || !password) {
+      return res.status(400).json({ error: 'Roll number and new password are required.' });
+    }
+    if (password.length < 6) {
+      return res.status(400).json({ error: 'The new password must contain at least 6 characters.' });
+    }
+
+    const db = getDb();
+    const normalizedUsername = username.trim().toLowerCase();
+    const student = db.prepare('SELECT * FROM users WHERE username = ? AND is_active = 1').get(normalizedUsername);
+    if (!student || student.role !== 'reader') {
+      db.close();
+      return res.status(403).json({ error: 'Only approved student accounts can request a password reset.' });
+    }
+
+    const pendingReset = (db.prepare('SELECT * FROM student_password_resets').all() || [])
+      .find((request) => request.username === normalizedUsername && request.status === 'pending');
+    if (pendingReset) {
+      db.close();
+      return res.status(409).json({ error: 'A password reset request is already awaiting administrator approval.' });
+    }
+
+    db.prepare(`
+      INSERT INTO student_password_resets (user_id, username, display_name, password_hash, status)
+      VALUES (?, ?, ?, ?, ?)
+    `).run(student.id, normalizedUsername, student.display_name, bcrypt.hashSync(password, 10), 'pending');
+    db.close();
+
+    res.status(202).json({
+      message: 'Password reset request submitted. The administrator must approve it before the new password becomes active.'
+    });
+  } catch (err) {
+    console.error('Student password reset request error:', err);
+    res.status(500).json({ error: 'Unable to submit password reset request.' });
+  }
+});
+
 // GET /api/auth/me
 router.get('/me', authMiddleware, (req, res) => {
   try {
