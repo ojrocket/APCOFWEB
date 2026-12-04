@@ -1,15 +1,29 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
+import ConfirmationDialog from '../../components/ConfirmationDialog';
 
 export default function Grievance() {
   const [formData, setFormData] = useState({ name: '', phone: '', email: '', subject: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState('');
+  const [confirmClear, setConfirmClear] = useState(false);
+  const cancelClear = useCallback(() => setConfirmClear(false), []);
+  const clearForm = useCallback(() => {
+    setFormData({ name: '', phone: '', email: '', subject: '', message: '' });
+    setError('');
+    setSuccess(false);
+    setConfirmClear(false);
+  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setError('');
+    if (formData.phone.replace(/\D/g, '').length < 10) {
+      setError('Enter a valid phone number with at least 10 digits.');
+      return;
+    }
     setSubmitting(true);
-    // Standalone implementation as SSO is out of scope per PRD section 3
     setTimeout(() => {
       setSubmitting(false);
       setSuccess(true);
@@ -28,17 +42,18 @@ export default function Grievance() {
         <meta name="description" content="Official grievance submission portal for fishermen, fish farmers and citizens in Andhra Pradesh." />
       </head>
 
-      <div style={{ background: '#fff', padding: '2.5rem', borderRadius: '8px', border: '1px solid var(--border-color)', maxWidth: '640px', margin: '0 auto' }}>
+      <div className="grievance-card" style={{ background: '#fff', padding: '2.5rem', borderRadius: '8px', border: '1px solid var(--border-color)', maxWidth: '640px', margin: '0 auto' }}>
         <h2 className="section-title">Grievance Submission Form</h2>
         <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
           Submit suggestions, complaints, or grievance records directly to the Department of Fisheries. Our team will review the issue and contact you.
         </p>
 
         {success && (
-          <div style={{ background: '#d1fae5', color: '#065f46', padding: '1rem', borderRadius: '6px', marginBottom: '1.5rem', fontWeight: 600, fontSize: '0.9rem' }}>
+          <div role="status" aria-live="polite" style={{ background: '#d1fae5', color: '#065f46', padding: '1rem', borderRadius: '6px', marginBottom: '1.5rem', fontWeight: 600, fontSize: '0.9rem' }}>
             Thank you! Your grievance has been submitted successfully. Reference Number: AP-FSH-{Math.floor(100000 + Math.random() * 900000)}
           </div>
         )}
+        {error && <p id="grievance-error" className="form-error" role="alert">{error}</p>}
 
         <form onSubmit={handleSubmit}>
           <div className="form-group" style={{ marginBottom: '1rem' }}>
@@ -46,10 +61,10 @@ export default function Grievance() {
             <input type="text" id="name" name="name" className="form-control" value={formData.name} onChange={handleChange} style={{ width: '100%', padding: '0.5rem' }} required />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+          <div className="grievance-contact-fields" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
             <div>
               <label htmlFor="phone" style={{ display: 'block', fontWeight: 600, fontSize: '0.85rem', marginBottom: '0.25rem' }}>Phone Number</label>
-              <input type="text" id="phone" name="phone" className="form-control" value={formData.phone} onChange={handleChange} style={{ width: '100%', padding: '0.5rem' }} required />
+              <input type="tel" id="phone" name="phone" className="form-control" value={formData.phone} onChange={handleChange} style={{ width: '100%', padding: '0.5rem' }} aria-describedby={error ? 'grievance-error' : undefined} required />
             </div>
             <div>
               <label htmlFor="email" style={{ display: 'block', fontWeight: 600, fontSize: '0.85rem', marginBottom: '0.25rem' }}>Email Address</label>
@@ -70,8 +85,19 @@ export default function Grievance() {
           <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={submitting}>
             {submitting ? 'Submitting Form...' : 'Submit Grievance'}
           </button>
+          <button type="button" className="btn btn-secondary" style={{ width: '100%', marginTop: '0.5rem' }} onClick={() => setConfirmClear(true)}>
+            Clear form
+          </button>
         </form>
       </div>
+      <ConfirmationDialog
+        open={confirmClear}
+        title="Clear grievance form?"
+        message="This will remove all information entered in the form."
+        confirmLabel="Clear form"
+        onConfirm={clearForm}
+        onCancel={cancelClear}
+      />
     </div>
   );
 }

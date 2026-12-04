@@ -1,4 +1,6 @@
 import React from 'react';
+import CopyButton from '../../components/CopyButton';
+import Faq from '../../components/Faq';
 
 async function fetchContactSettings() {
   try {
@@ -21,7 +23,7 @@ export default async function ContactUs() {
         <meta name="description" content="Reach out to the Headquarters Office of the Assistant Director and Commissioner of Fisheries in Vijayawada." />
       </head>
 
-      <div style={{ background: '#fff', padding: '2.5rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
+      <div className="contact-card" style={{ background: '#fff', padding: '2.5rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h2 className="section-title">Contact Headquarters</h2>
         
         <div className="grid-cols-2" style={{ marginTop: '2rem' }}>
@@ -40,7 +42,8 @@ export default async function ContactUs() {
               <strong>Phone Helpline:</strong> {settings.contact_phone || 'N/A'}
             </p>
             <p>
-              <strong>Official Email:</strong> {settings.contact_email || 'N/A'}
+              <strong>Official Email:</strong> <a href={`mailto:${settings.contact_email || 'commr-fisheries@ap.gov.in'}`}>{settings.contact_email || 'N/A'}</a>{' '}
+              {settings.contact_email && <CopyButton value={settings.contact_email} />}
             </p>
           </div>
 
@@ -53,6 +56,7 @@ export default async function ContactUs() {
               <span style={{ fontSize: '3rem' }}>📍</span>
               <span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>Vijayawada HQ Location Map</span>
             </div>
+            <Faq />
           </div>
         </div>
       </div>

@@ -1,7 +1,8 @@
 import React from 'react';
 import '../styles/globals.css';
 
-import AuthBanner from '../components/AuthBanner';
+import SiteChrome from '../components/SiteChrome';
+import SiteEnhancements from '../components/SiteEnhancements';
 import { cookies } from 'next/headers';
 
 export const metadata = {
@@ -87,92 +88,16 @@ export default async function RootLayout({ children }) {
         />
       </head>
       <body>
-        {/* Top official banner */}
-        <div className="govt-banner">
-          <div className="container" style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span>GOVERNMENT OF ANDHRA PRADESH | ఆంధ్రప్రదేశ్ ప్రభుత్వం</span>
-            <div style={{ display: 'flex', alignItems: 'center' }}>
-              <AuthBanner userJson={userJson} />
-              <div style={{ width: '1px', height: '14px', background: 'rgba(255,255,255,0.3)', margin: '0 1rem' }}></div>
-              <a href="#main-content" className="govt-banner-link">Skip to main content</a>
-            </div>
-          </div>
-        </div>
-
-        {/* Main Brand Header */}
-        <header className="main-header">
-          <div className="container header-inner">
-            <div className="logo-section">
-              <span style={{ fontSize: '2.25rem' }}>🏛️</span>
-              <div className="logo-text">
-                <h1 className="logo-title">{settings.site_name_en}</h1>
-                <span className="logo-subtitle">{settings.site_tagline_en}</span>
-              </div>
-            </div>
-            
-            {/* Language Selection */}
-            <div className="lang-switcher">
-              <a href="/" className="lang-btn active">English</a>
-              <a href="/te" className="lang-btn">తెలుగు</a>
-            </div>
-          </div>
-        </header>
-
-        {/* Navigation Menu */}
-        <nav style={{ background: '#0f4c81', padding: '0.5rem 0' }}>
-          <div className="container">
-            <ul className="main-nav">
-              {headerLinks.map((link, idx) => (
-                <li key={idx}>
-                  <a href={link.href} className="nav-link" style={{ color: '#fff' }}>
-                    {link.label_en}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </nav>
-
-        {/* Main Content Body */}
-        <main id="main-content">
+        <SiteChrome
+          settings={settings}
+          headerLinks={headerLinks}
+          footerLinks={footerLinks}
+          userJson={userJson}
+          lastUpdated={new Date().toISOString()}
+        >
           {children}
-        </main>
-
-        {/* Footer */}
-        <footer className="main-footer">
-          <div className="container">
-            <div className="footer-grid">
-              <div>
-                <h4 className="footer-title">{settings.site_name_en}</h4>
-                <p style={{ color: '#d1d5db', fontSize: '0.85rem' }}>{settings.contact_address}</p>
-                <p style={{ marginTop: '1rem', fontSize: '0.85rem' }}>
-                  Phone: {settings.contact_phone} | Email: {settings.contact_email}
-                </p>
-              </div>
-              <div>
-                <h4 className="footer-title">Quick Navigation</h4>
-                <ul className="footer-links">
-                  {headerLinks.slice(0, 5).map((link, idx) => (
-                    <li key={idx}><a href={link.href}>{link.label_en}</a></li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h4 className="footer-title">Help & Policies</h4>
-                <ul className="footer-links">
-                  {footerLinks.map((link, idx) => (
-                    <li key={idx}><a href={link.href}>{link.label_en}</a></li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            
-            <div className="footer-bottom">
-              <p>© {new Date().getFullYear()} Department of Fisheries, Government of Andhra Pradesh. All rights reserved.</p>
-              <p style={{ fontSize: '0.75rem', marginTop: '0.5rem' }}>Website built to comply with WCAG 2.1 AA & GIGW guidelines.</p>
-            </div>
-          </div>
-        </footer>
+        </SiteChrome>
+        <SiteEnhancements contactEmail={settings.contact_email} />
       </body>
     </html>
   );
