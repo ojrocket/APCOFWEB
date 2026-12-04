@@ -1,0 +1,14 @@
+.git
+.gitignore
+.vscode
+.idea
+node_modules
+**/node_modules
+.next
+**/.next
+dist
+**/dist
+uploads
+**/uploads
+data/*.db*
+*.log

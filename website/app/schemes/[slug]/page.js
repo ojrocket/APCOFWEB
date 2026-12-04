@@ -1,8 +1,9 @@
 import React from 'react';
+import { apiUrl } from '../../../lib/api';
 
 async function fetchSchemeDetails(slug) {
   try {
-    const res = await fetch(`http://localhost:4000/api/schemes/${slug}`, { cache: 'no-store' });
+    const res = await fetch(apiUrl(`/api/schemes/${slug}`), { cache: 'no-store' });
     if (!res.ok) return null;
     const json = await res.json();
     return json.data;

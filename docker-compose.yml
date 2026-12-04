@@ -1,0 +1,70 @@
+name: apcof-cms
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: apcof
+      MYSQL_USER: apcof
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me-temp}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-root-temp}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD:-change-root-temp}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: 4000
+      JWT_SECRET: ${JWT_SECRET:-change-this-temporary-secret}
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: apcof
+      MYSQL_USER: apcof
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me-temp}
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  cms:
+    build:
+      context: .
+      dockerfile: cms/Dockerfile
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:4000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+  website:
+    build:
+      context: .
+      dockerfile: website/Dockerfile
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:4000
+      JWT_SECRET: ${JWT_SECRET:-change-this-temporary-secret}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  mysql_data:

@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
+import { apiUrl } from '../../../../lib/api';
 
 export async function POST(request) {
   try {
     const body = await request.json();
-    const response = await fetch('http://localhost:4000/api/auth/student-password-reset', {
+    const response = await fetch(apiUrl('/api/auth/student-password-reset'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),

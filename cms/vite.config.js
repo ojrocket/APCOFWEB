@@ -5,13 +5,14 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
+    host: '0.0.0.0',
     proxy: {
       '/api': {
-        target: 'http://localhost:4000',
+        target: process.env.API_URL || process.env.VITE_API_URL || 'http://localhost:4000',
         changeOrigin: true
       },
       '/uploads': {
-        target: 'http://localhost:4000',
+        target: process.env.API_URL || process.env.VITE_API_URL || 'http://localhost:4000',
         changeOrigin: true
       }
     }

@@ -1,8 +1,9 @@
 import React from 'react';
+import { apiUrl } from '../../lib/api';
 
 async function fetchEvents() {
   try {
-    const res = await fetch('http://localhost:4000/api/events?status=published', { cache: 'no-store' });
+    const res = await fetch(apiUrl('/api/events?status=published'), { cache: 'no-store' });
     const json = await res.json();
     return json.data || [];
   } catch (e) {

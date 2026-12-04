@@ -1,12 +1,13 @@
 import React from 'react';
+import { apiUrl } from '../../lib/api';
 
 async function fetchOrgData() {
   try {
-    const staffRes = await fetch('http://localhost:4000/api/org-structure', { cache: 'no-store' });
+    const staffRes = await fetch(apiUrl('/api/org-structure'), { cache: 'no-store' });
     const staffJson = await staffRes.json();
     const staff = staffJson.data || [];
 
-    const officeRes = await fetch('http://localhost:4000/api/district-offices', { cache: 'no-store' });
+    const officeRes = await fetch(apiUrl('/api/district-offices'), { cache: 'no-store' });
     const officeJson = await officeRes.json();
     const offices = officeJson.data || [];
 

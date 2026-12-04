@@ -1,16 +1,17 @@
 import React from 'react';
+import { apiUrl } from '../../lib/api';
 
 async function fetchData() {
   try {
-    const settingsRes = await fetch('http://localhost:4000/api/settings', { cache: 'no-store' });
+    const settingsRes = await fetch(apiUrl('/api/settings'), { cache: 'no-store' });
     const settingsJson = await settingsRes.json();
     const settings = settingsJson.data || {};
 
-    const schemesRes = await fetch('http://localhost:4000/api/schemes?status=published', { cache: 'no-store' });
+    const schemesRes = await fetch(apiUrl('/api/schemes?status=published'), { cache: 'no-store' });
     const schemesJson = await schemesRes.json();
     const schemes = schemesJson.data || [];
 
-    const noticesRes = await fetch('http://localhost:4000/api/notifications?status=published', { cache: 'no-store' });
+    const noticesRes = await fetch(apiUrl('/api/notifications?status=published'), { cache: 'no-store' });
     const noticesJson = await noticesRes.json();
     const notifications = noticesJson.data || [];
 

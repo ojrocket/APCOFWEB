@@ -1,0 +1,137 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: apcof-app
+  namespace: apcof
+type: Opaque
+stringData:
+  JWT_SECRET: change-this-temporary-secret
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: apcof
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+        - name: api
+          image: apcof-api:temporary
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 4000
+          env:
+            - name: PORT
+              value: "4000"
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: apcof-app
+                  key: JWT_SECRET
+            - name: MYSQL_HOST
+              value: mysql
+            - name: MYSQL_PORT
+              value: "3306"
+            - name: MYSQL_DATABASE
+              value: apcof
+            - name: MYSQL_USER
+              value: apcof
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: apcof-mysql
+                  key: MYSQL_PASSWORD
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: apcof
+spec:
+  ports:
+    - port: 4000
+      targetPort: 4000
+  selector:
+    app: api
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: website
+  namespace: apcof
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: website
+  template:
+    metadata:
+      labels:
+        app: website
+    spec:
+      containers:
+        - name: website
+          image: apcof-website:temporary
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: API_URL
+              value: http://api:4000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: website
+  namespace: apcof
+spec:
+  ports:
+    - port: 3000
+      targetPort: 3000
+  selector:
+    app: website
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cms
+  namespace: apcof
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cms
+  template:
+    metadata:
+      labels:
+        app: cms
+    spec:
+      containers:
+        - name: cms
+          image: apcof-cms:temporary
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5173
+          env:
+            - name: API_URL
+              value: http://api:4000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cms
+  namespace: apcof
+spec:
+  ports:
+    - port: 5173
+      targetPort: 5173
+  selector:
+    app: cms

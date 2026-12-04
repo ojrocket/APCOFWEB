@@ -1,12 +1,13 @@
 import React from 'react';
+import { apiUrl } from '../../lib/api';
 
 async function fetchSitemapData() {
   try {
-    const pagesRes = await fetch('http://localhost:4000/api/pages', { cache: 'no-store' });
+    const pagesRes = await fetch(apiUrl('/api/pages'), { cache: 'no-store' });
     const pagesJson = await pagesRes.json();
     const pages = pagesJson.data || [];
 
-    const schemesRes = await fetch('http://localhost:4000/api/schemes?status=published', { cache: 'no-store' });
+    const schemesRes = await fetch(apiUrl('/api/schemes?status=published'), { cache: 'no-store' });
     const schemesJson = await schemesRes.json();
     const schemes = schemesJson.data || [];
 

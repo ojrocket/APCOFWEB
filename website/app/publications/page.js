@@ -1,4 +1,5 @@
 import React from 'react';
+import { apiUrl } from '../../lib/api';
 import { cookies } from 'next/headers';
 
 const CATEGORIES = {
@@ -26,7 +27,7 @@ async function fetchPublications() {
   const token = cookieStore.get('reader_token')?.value;
 
   try {
-    const res = await fetch('http://localhost:4000/api/publications?status=published', { 
+    const res = await fetch(apiUrl('/api/publications?status=published'), { 
       cache: 'no-store',
       headers: {
         ...(token ? { 'Authorization': `Bearer ${token}` } : {})

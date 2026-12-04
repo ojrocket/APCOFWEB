@@ -1,11 +1,12 @@
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
+import { apiUrl } from '../../../lib/api';
 
 export async function POST(request) {
   try {
     const body = await request.json();
     body.source = 'user';
-    const response = await fetch('http://localhost:4000/api/auth/user-login', {
+    const response = await fetch(apiUrl('/api/auth/user-login'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),

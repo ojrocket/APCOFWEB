@@ -1,10 +1,11 @@
 import React from 'react';
+import { apiUrl } from '../../lib/api';
 import CopyButton from '../../components/CopyButton';
 import Faq from '../../components/Faq';
 
 async function fetchContactSettings() {
   try {
-    const res = await fetch('http://localhost:4000/api/settings', { cache: 'no-store' });
+    const res = await fetch(apiUrl('/api/settings'), { cache: 'no-store' });
     const json = await res.json();
     return json.data || {};
   } catch (e) {

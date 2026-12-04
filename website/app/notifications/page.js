@@ -1,8 +1,9 @@
 import React from 'react';
+import { apiUrl } from '../../lib/api';
 
 async function fetchNotifications() {
   try {
-    const res = await fetch('http://localhost:4000/api/notifications?status=published', { cache: 'no-store' });
+    const res = await fetch(apiUrl('/api/notifications?status=published'), { cache: 'no-store' });
     const json = await res.json();
     return json.data || [];
   } catch (e) {

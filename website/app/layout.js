@@ -4,6 +4,7 @@ import '../styles/globals.css';
 import SiteChrome from '../components/SiteChrome';
 import SiteEnhancements from '../components/SiteEnhancements';
 import { cookies } from 'next/headers';
+import { apiUrl } from '../lib/api';
 
 export const metadata = {
   title: 'Department of Fisheries, Government of Andhra Pradesh',
@@ -18,7 +19,7 @@ export const viewport = {
 
 async function fetchSettings() {
   try {
-    const res = await fetch('http://localhost:4000/api/settings', { cache: 'no-store' });
+    const res = await fetch(apiUrl('/api/settings'), { cache: 'no-store' });
     const json = await res.json();
     return json.data || {};
   } catch (e) {
